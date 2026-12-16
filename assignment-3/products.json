@@ -1,0 +1,66 @@
+[
+  {
+    "id": 1,
+    "name": "Crew Neck Shirt",
+    "price": 3500,
+    "image": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=80",
+    "sku": "UW1001",
+    "description": "A premium crew neck shirt crafted from high quality fabric. Designed for a relaxed yet polished look. Perfect for casual and semi-formal occasions."
+  },
+  {
+    "id": 2,
+    "name": "Formal Trouser",
+    "price": 4200,
+    "image": "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=900&q=80",
+    "sku": "UW1002",
+    "description": "Tailored formal trouser made for all-day comfort and a sharp silhouette."
+  },
+  {
+    "id": 3,
+    "name": "Winter Sweater",
+    "price": 5800,
+    "image": "https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=900&q=80",
+    "sku": "UW1003",
+    "description": "Warm knit winter sweater designed for cold evenings and layered outfits."
+  },
+  {
+    "id": 4,
+    "name": "Denim Jeans",
+    "price": 6500,
+    "image": "https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=900&q=80",
+    "sku": "UW1004",
+    "description": "Classic denim jeans offering durability, clean stitching, and everyday versatility."
+  },
+  {
+    "id": 5,
+    "name": "Casual Shirt",
+    "price": 3200,
+    "image": "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=900&q=80",
+    "sku": "UW1005",
+    "description": "Lightweight casual shirt suited for daily wear and weekend outings."
+  },
+  {
+    "id": 6,
+    "name": "Baggy Pants",
+    "price": 5000,
+    "image": "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=900&q=80",
+    "sku": "UW1006",
+    "description": "Relaxed-fit baggy pants combining modern street style with comfortable fabric."
+  },
+  {
+    "id": 7,
+    "name": "Suit Jacket",
+    "price": 12000,
+    "image": "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=800&q=80",
+    "sku": "UW1007",
+    "description": "Structured suit jacket crafted for formal events, meetings, and dressy occasions."
+  },
+  {
+    "id": 8,
+    "name": "Polo Shirt",
+    "price": 2800,
+    "image": "https://images.unsplash.com/photo-1586363104862-3a5e2ab60d99?auto=format&fit=crop&w=800&q=80",
+    "sku": "UW1008",
+    "description": "Breathable polo shirt with a clean collar for smart-casual wear."
+  }
+]
