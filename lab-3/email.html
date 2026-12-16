@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Email Validation</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen flex items-center justify-center px-4">
+
+  <div class="bg-white shadow-md rounded-lg p-8 w-full max-w-sm">
+    <h1 class="text-2xl font-bold mb-2">Email Validation</h1>
+    <p class="text-gray-500 text-sm mb-6">Checks as you type</p>
+
+    <input id="email" type="text" placeholder="Enter your email" class="border border-gray-300 rounded px-3 py-2 w-full focus:outline-none">
+    <p id="message" class="mt-2 text-sm h-5"></p>
+  </div>
+
+  <script>
+    const email = document.getElementById('email');
+    const message = document.getElementById('message');
+    const pattern = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
+
+    const baseClass = 'rounded px-3 py-2 w-full focus:outline-none border ';
+
+    email.addEventListener('input', function() {
+      if (email.value === '') {
+        message.textContent = '';
+        email.className = baseClass + 'border-gray-300';
+      } else if (pattern.test(email.value)) {
+        message.textContent = '✓ Valid email';
+        message.className = 'mt-2 text-sm h-5 text-green-600';
+        email.className = baseClass + 'border-green-600';
+      } else {
+        message.textContent = 'Invalid email address';
+        message.className = 'mt-2 text-sm h-5 text-red-600';
+        email.className = baseClass + 'border-red-600';
+      }
+    });
+  </script>
+
+</body>
+</html>

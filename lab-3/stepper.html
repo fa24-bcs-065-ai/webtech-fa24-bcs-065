@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quantity Stepper</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen flex items-center justify-center px-4">
+
+  <div class="bg-white shadow-md rounded-lg p-8 w-full max-w-sm text-center">
+    <h1 class="text-2xl font-bold mb-2">Quantity Stepper</h1>
+    <p class="text-gray-500 text-sm mb-6">Minimum quantity is 1</p>
+
+    <div class="flex items-center justify-center gap-6">
+      <button id="minus" class="w-12 h-12 rounded-full border border-gray-300 text-2xl hover:bg-gray-100">-</button>
+      <span id="qty" class="text-3xl font-semibold w-12">1</span>
+      <button id="plus" class="w-12 h-12 rounded-full bg-black text-white text-2xl hover:bg-gray-800">+</button>
+    </div>
+  </div>
+
+  <script>
+    let qty = 1;
+    const qtyText = document.getElementById('qty');
+
+    document.getElementById('plus').addEventListener('click', function() {
+      qty = qty + 1;
+      qtyText.textContent = qty;
+    });
+
+    document.getElementById('minus').addEventListener('click', function() {
+      if (qty > 1) {
+        qty = qty - 1;
+        qtyText.textContent = qty;
+      }
+    });
+  </script>
+
+</body>
+</html>
