@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Products API</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen flex items-center justify-center px-4 py-10">
+
+  <div class="bg-white shadow-md rounded-lg p-8 w-full max-w-md">
+    <h1 class="text-2xl font-bold mb-2">Products</h1>
+    <p class="text-gray-500 text-sm mb-6">Loaded from /api/products</p>
+
+    <ul id="list" class="space-y-2">
+      <li class="text-gray-400 text-sm">Loading...</li>
+    </ul>
+  </div>
+
+  <script>
+    const list = document.getElementById('list');
+
+    fetch('/api/products')
+      .then(function(response) {
+        return response.json();
+      })
+      .then(function(products) {
+        list.innerHTML = '';
+        products.forEach(function(product) {
+          const li = document.createElement('li');
+          li.className = 'border border-gray-200 rounded px-3 py-2 text-sm flex justify-between';
+          li.innerHTML = '<span>' + product.name + '</span><span>PKR ' + product.price.toLocaleString() + '</span>';
+          list.appendChild(li);
+        });
+      })
+      .catch(function() {
+        list.innerHTML = '<li class="text-red-600 text-sm">Could not load products</li>';
+      });
+  </script>
+
+</body>
+</html>
