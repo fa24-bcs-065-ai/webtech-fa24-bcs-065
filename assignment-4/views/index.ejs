@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= storeName %></title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-white">
+  <%- include('partials/navbar', { activePage: 'home' }) %>
+
+  <!-- Hero Section -->
+  <div class="relative">
+    <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1600&q=80" alt="Hero" class="w-full h-96 object-cover">
+    <div class="absolute inset-0 flex flex-col justify-center items-center text-white text-center bg-black/40">
+      <p class="text-sm tracking-widest mb-2">THE NEW ERA</p>
+      <p class="text-sm mb-2">FALL COLLECTION '26</p>
+      <h2 class="text-3xl font-bold mb-4">CREW NECK SHIRTS</h2>
+      <a href="#products-section" class="border border-white px-6 py-2 text-sm">SHOP NOW</a>
+    </div>
+  </div>
+
+  <!-- 2-Column Category Section: Shirts & Suiting -->
+  <div class="grid grid-cols-1 md:grid-cols-2 p-6 md:p-16 gap-4">
+    <a href="/products?category=shirts" class="relative block">
+      <img src="https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=1000&q=80" alt="Shirts" class="w-full h-[500px] md:h-[700px] object-cover">
+      <div class="absolute bottom-6 left-6 text-white bg-black/40 px-3 py-2">
+        <p class="text-sm">Shop</p>
+        <p class="text-2xl font-bold">Shirts</p>
+      </div>
+    </a>
+    <a href="/products?category=suiting" class="relative block">
+      <img src="https://images.unsplash.com/photo-1593030761757-71fae45fa0e7?auto=format&fit=crop&w=1000&q=80" alt="Suiting" class="w-full h-[500px] md:h-[700px] object-cover">
+      <div class="absolute bottom-8 left-8 text-white bg-black/40 px-3 py-2">
+        <p class="text-sm">Shop</p>
+        <p class="text-2xl font-bold">Suiting</p>
+      </div>
+    </a>
+  </div>
+
+  <!-- 3-Column Category Section: Trousers, Sweaters & Denim -->
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-1">
+    <a href="/products?category=trousers" class="relative block">
+      <img src="https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=900&q=80" alt="Trousers" class="w-full h-96 object-cover">
+      <div class="absolute bottom-8 left-8 text-white bg-black/40 px-3 py-2">
+        <p class="text-sm">Shop</p>
+        <p class="text-2xl font-bold">Trousers</p>
+      </div>
+    </a>
+    <a href="/products?category=sweaters" class="relative block">
+      <img src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=900&q=80" alt="Sweaters" class="w-full h-96 object-cover">
+      <div class="absolute bottom-6 left-6 text-white bg-black/40 px-3 py-2">
+        <p class="text-sm">Shop</p>
+        <p class="text-2xl font-bold">Sweaters</p>
+      </div>
+    </a>
+    <a href="/products?category=denim" class="relative block">
+      <img src="https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=900&q=80" alt="Denim" class="w-full h-96 object-cover">
+      <div class="absolute bottom-6 left-6 text-white bg-black/40 px-3 py-2">
+        <p class="text-sm">Shop</p>
+        <p class="text-2xl font-bold">Denim</p>
+      </div>
+    </a>
+  </div>
+
+  <!-- Dynamic Products Section (Loaded from /api/products via Fetch) -->
+  <div id="products-section" class="px-6 py-10">
+    <h2 class="text-2xl font-bold mb-6">New / Best Seller / Trending</h2>
+    <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <p class="text-gray-400 text-sm">Loading products...</p>
+    </div>
+  </div>
+
+  <!-- Second 3-Column Category Section: Customized Stitching, Gurkha Pants & Uniworth Black -->
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-1">
+    <a href="/products?category=customized-stitching" class="relative block">
+      <img src="https://images.unsplash.com/photo-1593030761757-71fae45fa0e7?auto=format&fit=crop&w=1000&q=80" alt="Customized Stitching" class="w-full h-96 object-cover">
+      <div class="absolute bottom-6 left-6 text-white bg-black/40 px-3 py-2">
+        <p class="text-sm">Shop</p>
+        <p class="text-2xl font-bold">Customized Stitching</p>
+      </div>
+    </a>
+    <a href="/products?category=gurkha-pants" class="relative block">
+      <img src="https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=900&q=80" alt="Gurkha Pants" class="w-full h-96 object-cover">
+      <div class="absolute bottom-6 left-6 text-white bg-black/40 px-3 py-2">
+        <p class="text-sm">Shop</p>
+        <p class="text-2xl font-bold">Gurkha Pants</p>
+      </div>
+    </a>
+    <a href="/products?category=uniworth-black" class="relative block">
+      <img src="https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=900&q=80" alt="Uniworth Black" class="w-full h-96 object-cover">
+      <div class="absolute bottom-6 left-6 text-white bg-black/40 px-3 py-2">
+        <p class="text-sm">Shop</p>
+        <p class="text-2xl font-bold">Uniworth Black</p>
+      </div>
+    </a>
+  </div>
+
+  <!-- Features Strip -->
+  <div class="flex flex-wrap gap-6 px-6 py-16 text-center justify-around">
+    <div>
+      <p class="text-4xl mb-3">🚚</p>
+      <p class="font-semibold">Free Shipping</p>
+    </div>
+    <div>
+      <p class="text-4xl mb-3">🔒</p>
+      <p class="font-semibold">Secure Payments</p>
+    </div>
+    <div>
+      <p class="text-4xl mb-3">⭐</p>
+      <p class="font-semibold">Premium Quality</p>
+    </div>
+  </div>
+
+  <%- include('partials/footer') %>
+
+  <script src="script.js"></script>
+</body>
+</html>

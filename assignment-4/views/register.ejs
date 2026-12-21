@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register - <%= storeName %></title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-white">
+  <%- include('partials/navbar', { activePage: 'register' }) %>
+
+  <main class="px-6 py-10 max-w-md mx-auto">
+    <h1 class="text-2xl font-bold mb-6">Create an Account</h1>
+
+    <form id="register-form" class="space-y-4" novalidate>
+      <div>
+        <label for="register-name" class="block text-sm font-medium mb-1">Full Name</label>
+        <input id="register-name" type="text" class="w-full border px-3 py-2 text-sm" placeholder="Your name">
+      </div>
+
+      <div>
+        <label for="register-email" class="block text-sm font-medium mb-1">Email</label>
+        <input id="register-email" type="email" class="w-full border px-3 py-2 text-sm" placeholder="you@example.com">
+      </div>
+
+      <div>
+        <label for="register-password" class="block text-sm font-medium mb-1">Password</label>
+        <input id="register-password" type="password" class="w-full border px-3 py-2 text-sm" placeholder="At least 6 characters">
+      </div>
+
+      <p id="register-error" class="text-sm text-red-600"></p>
+
+      <button type="submit" class="w-full bg-black text-white py-2 text-sm">Register</button>
+    </form>
+
+    <p class="text-sm text-gray-600 mt-6">Already have an account? <a href="/login" class="underline">Login</a></p>
+  </main>
+
+  <%- include('partials/footer') %>
+
+  <script src="script.js"></script>
+</body>
+</html>

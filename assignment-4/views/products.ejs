@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= storeName %> - Products</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-white">
+  <%- include('partials/navbar', { activePage: 'products' }) %>
+
+  <main class="px-6 py-10">
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-6">
+      <h1 id="products-title" class="text-2xl font-bold">Products</h1>
+
+      <select id="category-filter" class="border px-3 py-2 text-sm">
+        <option value="">All Categories</option>
+        <option value="shirts">Shirts</option>
+        <option value="suiting">Suiting</option>
+        <option value="trousers">Trousers</option>
+        <option value="sweaters">Sweaters</option>
+        <option value="denim">Denim</option>
+        <option value="customized-stitching">Customized Stitching</option>
+        <option value="gurkha-pants">Gurkha Pants</option>
+        <option value="uniworth-black">Uniworth Black</option>
+      </select>
+    </div>
+
+    <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
+      <p class="text-gray-400 text-sm">Loading products...</p>
+    </div>
+
+    <div id="pagination" class="flex items-center justify-center gap-2"></div>
+  </main>
+
+  <%- include('partials/footer') %>
+
+  <script src="script.js"></script>
+</body>
+</html>
