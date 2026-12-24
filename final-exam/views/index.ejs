@@ -22,14 +22,14 @@
 
   <!-- 2-Column Category Section: Shirts & Suiting -->
   <div class="grid grid-cols-1 md:grid-cols-2 p-6 md:p-16 gap-4">
-    <a href="/products?category=shirts" class="relative block">
+    <a href="/?category=shirts" class="relative block">
       <img src="https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=1000&q=80" alt="Shirts" class="w-full h-[500px] md:h-[700px] object-cover">
       <div class="absolute bottom-6 left-6 text-white bg-black/40 px-3 py-2">
         <p class="text-sm">Shop</p>
         <p class="text-2xl font-bold">Shirts</p>
       </div>
     </a>
-    <a href="/products?category=suiting" class="relative block">
+    <a href="/?category=suiting" class="relative block">
       <img src="https://images.unsplash.com/photo-1593030761757-71fae45fa0e7?auto=format&fit=crop&w=1000&q=80" alt="Suiting" class="w-full h-[500px] md:h-[700px] object-cover">
       <div class="absolute bottom-8 left-8 text-white bg-black/40 px-3 py-2">
         <p class="text-sm">Shop</p>
@@ -40,21 +40,21 @@
 
   <!-- 3-Column Category Section: Trousers, Sweaters & Denim -->
   <div class="grid grid-cols-1 md:grid-cols-3 gap-1">
-    <a href="/products?category=trousers" class="relative block">
+    <a href="/?category=trousers" class="relative block">
       <img src="https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=900&q=80" alt="Trousers" class="w-full h-96 object-cover">
       <div class="absolute bottom-8 left-8 text-white bg-black/40 px-3 py-2">
         <p class="text-sm">Shop</p>
         <p class="text-2xl font-bold">Trousers</p>
       </div>
     </a>
-    <a href="/products?category=sweaters" class="relative block">
+    <a href="/?category=sweaters" class="relative block">
       <img src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=900&q=80" alt="Sweaters" class="w-full h-96 object-cover">
       <div class="absolute bottom-6 left-6 text-white bg-black/40 px-3 py-2">
         <p class="text-sm">Shop</p>
         <p class="text-2xl font-bold">Sweaters</p>
       </div>
     </a>
-    <a href="/products?category=denim" class="relative block">
+    <a href="/?category=denim" class="relative block">
       <img src="https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=900&q=80" alt="Denim" class="w-full h-96 object-cover">
       <div class="absolute bottom-6 left-6 text-white bg-black/40 px-3 py-2">
         <p class="text-sm">Shop</p>
@@ -63,44 +63,89 @@
     </a>
   </div>
 
-  <!-- Products Section (rendered server-side from the database) -->
+  <!-- Products Section: search, filter, sort, pagination -->
   <div id="products-section" class="px-6 py-10">
     <h2 class="text-2xl font-bold mb-6">New / Best Seller / Trending</h2>
-    <% if (products.length === 0) { %>
-      <p class="text-gray-500 text-sm">No products available</p>
+
+    <form method="GET" action="/" class="flex flex-wrap gap-3 mb-4">
+      <input
+        type="text"
+        name="q"
+        value="<%= q %>"
+        placeholder="Search products..."
+        class="border px-3 py-2 text-sm flex-1 min-w-[200px]"
+      >
+      <select name="category" class="border px-3 py-2 text-sm">
+        <option value="">All Categories</option>
+        <% categories.forEach(function(c) { %>
+          <option value="<%= c %>" <%= category === c ? 'selected' : '' %>><%= c %></option>
+        <% }); %>
+      </select>
+      <select name="sort" class="border px-3 py-2 text-sm">
+        <option value="newest" <%= sort === 'newest' ? 'selected' : '' %>>Newest</option>
+        <option value="price_asc" <%= sort === 'price_asc' ? 'selected' : '' %>>Price: Low to High</option>
+        <option value="price_desc" <%= sort === 'price_desc' ? 'selected' : '' %>>Price: High to Low</option>
+      </select>
+      <button type="submit" class="bg-black text-white px-6 py-2 text-sm">Search</button>
+    </form>
+
+    <p class="text-sm text-gray-600 mb-6">Showing <%= products.length %> of <%= total %> products</p>
+
+    <% if (total === 0) { %>
+      <p class="text-gray-500 text-sm">
+        <%= (q || category) ? 'No products match your search' : 'No products available' %>
+      </p>
     <% } else { %>
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-      <% products.forEach(function(p) { %>
-        <div class="border p-4">
-          <a href="/products/<%= p._id %>">
-            <img src="<%= p.image %>" alt="<%= p.name %>" class="w-full h-60 object-cover mb-3">
-          </a>
-          <h3 class="font-semibold"><%= p.name %></h3>
-          <p class="text-gray-500 text-sm">PKR <%= p.price.toFixed(2) %></p>
-          <button class="mt-3 w-full bg-black text-white py-2 text-sm">Add to Cart</button>
-        </div>
-      <% }); %>
-    </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <% products.forEach(function(p) { %>
+          <div class="border p-4 relative">
+            <% if (p.stock === 0) { %>
+              <span class="absolute top-2 left-2 bg-red-600 text-white text-xs px-2 py-1">Out of stock</span>
+            <% } else if (p.stock < lowStockThreshold) { %>
+              <span class="absolute top-2 left-2 bg-yellow-500 text-white text-xs px-2 py-1">Low stock</span>
+            <% } %>
+            <a href="/products/<%= p._id %>">
+              <img src="<%= p.image %>" alt="<%= p.name %>" class="w-full h-60 object-cover mb-3">
+            </a>
+            <h3 class="font-semibold"><%= p.name %></h3>
+            <p class="text-gray-500 text-sm">PKR <%= p.price.toFixed(2) %></p>
+            <button class="mt-3 w-full bg-black text-white py-2 text-sm">Add to Cart</button>
+          </div>
+        <% }); %>
+      </div>
+
+      <nav class="flex flex-wrap gap-2 justify-center mt-8">
+        <% const qs = 'q=' + encodeURIComponent(q) + '&category=' + encodeURIComponent(category) + '&sort=' + sort; %>
+        <% if (page > 1) { %>
+          <a href="/?<%= qs %>&page=<%= page - 1 %>" class="px-3 py-1 border text-sm">Previous</a>
+        <% } %>
+        <% for (let i = 1; i <= totalPages; i++) { %>
+          <a href="/?<%= qs %>&page=<%= i %>" class="px-3 py-1 border text-sm <%= i === page ? 'bg-black text-white' : '' %>"><%= i %></a>
+        <% } %>
+        <% if (page < totalPages) { %>
+          <a href="/?<%= qs %>&page=<%= page + 1 %>" class="px-3 py-1 border text-sm">Next</a>
+        <% } %>
+      </nav>
     <% } %>
   </div>
 
   <!-- Second 3-Column Category Section: Customized Stitching, Gurkha Pants & Uniworth Black -->
   <div class="grid grid-cols-1 md:grid-cols-3 gap-1">
-    <a href="/products?category=customized-stitching" class="relative block">
+    <a href="/?category=customized-stitching" class="relative block">
       <img src="https://images.unsplash.com/photo-1593030761757-71fae45fa0e7?auto=format&fit=crop&w=1000&q=80" alt="Customized Stitching" class="w-full h-96 object-cover">
       <div class="absolute bottom-6 left-6 text-white bg-black/40 px-3 py-2">
         <p class="text-sm">Shop</p>
         <p class="text-2xl font-bold">Customized Stitching</p>
       </div>
     </a>
-    <a href="/products?category=gurkha-pants" class="relative block">
+    <a href="/?category=gurkha-pants" class="relative block">
       <img src="https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=900&q=80" alt="Gurkha Pants" class="w-full h-96 object-cover">
       <div class="absolute bottom-6 left-6 text-white bg-black/40 px-3 py-2">
         <p class="text-sm">Shop</p>
         <p class="text-2xl font-bold">Gurkha Pants</p>
       </div>
     </a>
-    <a href="/products?category=uniworth-black" class="relative block">
+    <a href="/?category=uniworth-black" class="relative block">
       <img src="https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=900&q=80" alt="Uniworth Black" class="w-full h-96 object-cover">
       <div class="absolute bottom-6 left-6 text-white bg-black/40 px-3 py-2">
         <p class="text-sm">Shop</p>
