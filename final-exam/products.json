@@ -1,0 +1,66 @@
+[
+  {
+    "name": "Crew Neck Shirt",
+    "price": 3500,
+    "category": "shirts",
+    "image": "https://dummyimage.com/600x600/eeeeee/999999.png&text=Crew+Neck+Shirt",
+    "description": "A premium crew neck shirt crafted from high quality fabric. Perfect for casual and semi-formal occasions.",
+    "stock": 15
+  },
+  {
+    "name": "Formal Trouser",
+    "price": 4200,
+    "category": "trousers",
+    "image": "https://dummyimage.com/600x600/eeeeee/999999.png&text=Formal+Trouser",
+    "description": "Tailored formal trousers with a classic straight fit, ideal for office wear.",
+    "stock": 20
+  },
+  {
+    "name": "Winter Sweater",
+    "price": 5800,
+    "category": "sweaters",
+    "image": "https://dummyimage.com/600x600/eeeeee/999999.png&text=Winter+Sweater",
+    "description": "Soft knit sweater built for the colder months without sacrificing style.",
+    "stock": 5
+  },
+  {
+    "name": "Denim Jeans",
+    "price": 6500,
+    "category": "denim",
+    "image": "https://dummyimage.com/600x600/eeeeee/999999.png&text=Denim+Jeans",
+    "description": "Durable slim-fit denim jeans with a dark wash finish.",
+    "stock": 0
+  },
+  {
+    "name": "Casual Shirt",
+    "price": 3200,
+    "category": "shirts",
+    "image": "https://dummyimage.com/600x600/eeeeee/999999.png&text=Casual+Shirt",
+    "description": "Lightweight cotton shirt designed for everyday casual wear.",
+    "stock": 12
+  },
+  {
+    "name": "Baggy Pants",
+    "price": 5000,
+    "category": "denim",
+    "image": "https://dummyimage.com/600x600/eeeeee/999999.png&text=Baggy+Pants",
+    "description": "Relaxed baggy fit pants with a modern streetwear silhouette.",
+    "stock": 3
+  },
+  {
+    "name": "Suit Jacket",
+    "price": 12000,
+    "category": "suiting",
+    "image": "https://dummyimage.com/600x600/eeeeee/999999.png&text=Suit+Jacket",
+    "description": "Sharp single-breasted suit jacket, fully lined, for formal occasions.",
+    "stock": 8
+  },
+  {
+    "name": "Polo Shirt",
+    "price": 2800,
+    "category": "shirts",
+    "image": "https://dummyimage.com/600x600/eeeeee/999999.png&text=Polo+Shirt",
+    "description": "Classic pique polo shirt available in a relaxed everyday fit.",
+    "stock": 6
+  }
+]
