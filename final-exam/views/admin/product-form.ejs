@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= mode === 'edit' ? 'Edit Product' : 'New Product' %> - <%= storeName %></title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-white">
+  <%- include('../partials/navbar', { activePage: '' }) %>
+
+  <main class="px-6 py-10 max-w-xl mx-auto">
+    <div class="flex justify-between items-center mb-6">
+      <h1 class="text-2xl font-bold"><%= mode === 'edit' ? 'Edit Product' : 'Add New Product' %></h1>
+      <form method="POST" action="/admin/logout">
+        <button type="submit" class="border px-4 py-2 text-sm">Logout</button>
+      </form>
+    </div>
+
+    <% if (errors && errors.length > 0) { %>
+      <div class="bg-red-50 border border-red-300 text-red-700 text-sm px-4 py-3 mb-6">
+        <% errors.forEach(function(msg) { %><p><%= msg %></p><% }); %>
+      </div>
+    <% } %>
+
+    <form method="POST" action="<%= mode === 'edit' ? '/admin/products/' + productId : '/admin/products' %>" class="flex flex-col gap-4">
+      <div>
+        <label class="block text-sm font-medium mb-1">Name</label>
+        <input type="text" name="name" value="<%= values.name || '' %>" class="border px-3 py-2 text-sm w-full">
+      </div>
+      <div>
+        <label class="block text-sm font-medium mb-1">Price</label>
+        <input type="text" name="price" value="<%= values.price !== undefined ? values.price : '' %>" class="border px-3 py-2 text-sm w-full">
+      </div>
+      <div>
+        <label class="block text-sm font-medium mb-1">Category</label>
+        <input type="text" name="category" value="<%= values.category || '' %>" class="border px-3 py-2 text-sm w-full">
+      </div>
+      <div>
+        <label class="block text-sm font-medium mb-1">Image URL</label>
+        <input type="text" name="image" value="<%= values.image || '' %>" class="border px-3 py-2 text-sm w-full">
+      </div>
+      <div>
+        <label class="block text-sm font-medium mb-1">Stock</label>
+        <input type="text" name="stock" value="<%= values.stock !== undefined ? values.stock : '' %>" class="border px-3 py-2 text-sm w-full">
+      </div>
+      <div>
+        <label class="block text-sm font-medium mb-1">Description</label>
+        <textarea name="description" rows="4" class="border px-3 py-2 text-sm w-full"><%= values.description || '' %></textarea>
+      </div>
+      <button type="submit" class="bg-black text-white py-3 text-sm"><%= mode === 'edit' ? 'Update Product' : 'Create Product' %></button>
+    </form>
+  </main>
+
+  <%- include('../partials/footer') %>
+</body>
+</html>

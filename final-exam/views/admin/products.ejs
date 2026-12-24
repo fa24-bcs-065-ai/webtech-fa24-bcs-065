@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Products - <%= storeName %></title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-white">
+  <%- include('../partials/navbar', { activePage: '' }) %>
+
+  <main class="px-6 py-10">
+    <div class="flex justify-between items-center mb-6">
+      <h1 class="text-2xl font-bold">Admin - Products</h1>
+      <div class="flex gap-3">
+        <a href="/admin/products/new" class="bg-black text-white px-4 py-2 text-sm">Add New Product</a>
+        <form method="POST" action="/admin/logout">
+          <button type="submit" class="border px-4 py-2 text-sm">Logout</button>
+        </form>
+      </div>
+    </div>
+
+    <% if (success && success.length > 0) { %>
+      <div class="bg-green-50 border border-green-300 text-green-700 text-sm px-4 py-3 mb-6">
+        <% success.forEach(function(msg) { %><p><%= msg %></p><% }); %>
+      </div>
+    <% } %>
+
+    <table class="w-full text-sm border-collapse">
+      <thead>
+        <tr class="border-b text-left">
+          <th class="py-2 pr-4">Name</th>
+          <th class="py-2 pr-4">Category</th>
+          <th class="py-2 pr-4">Price</th>
+          <th class="py-2 pr-4">Stock</th>
+          <th class="py-2 pr-4">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% products.forEach(function(p) { %>
+          <tr class="border-b">
+            <td class="py-2 pr-4"><%= p.name %></td>
+            <td class="py-2 pr-4"><%= p.category %></td>
+            <td class="py-2 pr-4">PKR <%= p.price.toFixed(2) %></td>
+            <td class="py-2 pr-4"><%= p.stock %></td>
+            <td class="py-2 pr-4">
+              <div class="flex gap-2">
+                <a href="/admin/products/<%= p._id %>/edit" class="border px-3 py-1">Edit</a>
+                <form method="POST" action="/admin/products/<%= p._id %>/delete" onsubmit="return confirm('Delete this product?');">
+                  <button type="submit" class="border px-3 py-1 text-red-600">Delete</button>
+                </form>
+              </div>
+            </td>
+          </tr>
+        <% }); %>
+      </tbody>
+    </table>
+  </main>
+
+  <%- include('../partials/footer') %>
+</body>
+</html>
