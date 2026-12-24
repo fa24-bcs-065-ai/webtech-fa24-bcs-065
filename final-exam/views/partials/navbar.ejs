@@ -1,0 +1,22 @@
+<nav class="px-6 py-4 flex justify-between items-center border-b">
+  <a href="/"><img src="https://dummyimage.com/160x50/000000/ffffff.png&text=UNIWORTH" alt="<%= storeName %> Logo" class="h-10"></a>
+  <ul class="hidden md:flex gap-8 text-sm font-medium">
+    <li><a href="/">Home</a></li>
+    <li><a href="/products">Products</a></li>
+    <li><a href="/products?featured=true">Featured</a></li>
+    <li><a href="/cart">Cart</a></li>
+  </ul>
+  <div class="flex items-center gap-4">
+    <a href="/login" class="auth-link hidden md:inline text-sm font-medium">Login</a>
+    <a href="/cart" class="text-sm font-medium">🛒 <span class="cart-count">0</span></a>
+    <button type="button" class="md:hidden text-2xl" onclick="document.getElementById('menu').classList.toggle('hidden')">☰</button>
+  </div>
+</nav>
+
+<ul id="menu" class="hidden md:hidden flex flex-col gap-4 px-6 py-4 bg-white text-sm font-medium border-b">
+  <li><a href="/">Home</a></li>
+  <li><a href="/products">Products</a></li>
+  <li><a href="/products?featured=true">Featured</a></li>
+  <li><a href="/cart">Cart</a></li>
+  <li><a href="/login" class="auth-link">Login</a></li>
+</ul>
