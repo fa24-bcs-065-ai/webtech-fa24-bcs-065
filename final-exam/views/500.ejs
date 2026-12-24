@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Something Went Wrong - <%= storeName %></title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-white">
+  <%- include('partials/navbar', { activePage: '' }) %>
+
+  <main class="px-6 py-24 text-center">
+    <h1 class="text-3xl font-bold mb-4">500 - Something Went Wrong</h1>
+    <p class="text-gray-600 mb-8">An unexpected error occurred. Please try again later.</p>
+    <a href="/" class="inline-block bg-black text-white px-6 py-3 text-sm">Back to Home</a>
+  </main>
+
+  <%- include('partials/footer') %>
+</body>
+</html>

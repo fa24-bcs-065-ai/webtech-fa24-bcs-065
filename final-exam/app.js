@@ -10,26 +10,17 @@ app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
 app.use(express.static(path.join(__dirname, 'public')));
 
-// Dummy data for now — Task 3 replaces this with real DB reads via Product.find()
-const dummyProducts = [
-  {
-    _id: '1',
-    name: 'Crew Neck Shirt',
-    price: 3500,
-    image: 'https://dummyimage.com/600x600/eeeeee/999999.png&text=Crew+Neck+Shirt',
-    category: 'shirts',
-    description: 'A premium crew neck shirt crafted from high quality fabric.',
-    stock: 10
-  }
-];
+app.use('/', require('./routes/products'));
 
-app.get('/', (req, res) => {
-  res.render('index', { storeName: 'Uniworth', products: dummyProducts });
+// Catch-all 404 handler for unknown URLs
+app.use((req, res) => {
+  res.status(404).render('404', { storeName: 'Uniworth' });
 });
 
-app.get('/products/:id', (req, res) => {
-  const product = dummyProducts.find(p => p._id === req.params.id) || dummyProducts[0];
-  res.render('product', { storeName: 'Uniworth', product });
+// Error-handling middleware (four parameters) - registered last
+app.use((err, req, res, next) => {
+  console.error(err);
+  res.status(500).render('500', { storeName: 'Uniworth' });
 });
 
 mongoose
